@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --panel: #172338;
+  --text: #f1f5f9;
+  --muted: #bac8d9;
+  --accent: #5eead4;
+  --border: #34445d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top right, #163352, transparent 55%),
+              var(--bg);
+  color: var(--text);
+  font: 16px/1.65 system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+main, nav {
+  width: min(1050px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+nav { padding-block: 1.25rem; }
+nav a { margin-inline: .35rem; }
+main { padding-block: clamp(2rem, 7vw, 5rem); }
+
+h1, h2, h3 { line-height: 1.15; }
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  margin: .25rem 0 1rem;
+  letter-spacing: -.04em;
+}
+
+p { color: var(--muted); }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+.eyebrow {
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.intro { max-width: 62ch; font-size: 1.15rem; }
+.tracks { margin-top: 3rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+}
+
+.card, .project {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.4rem;
+}
+
+.card {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.card:hover, .card:focus-visible { border-color: var(--accent); }
+.card h3, .project h2 { margin-top: 0; }
+.card span { color: var(--accent); }
+.project img { display: block; max-width: 100%; border-radius: .6rem; }
